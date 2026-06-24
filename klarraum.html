@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klarraum Entrümpelung</title>
+
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#111827;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --primary:#22c55e;
+  --primary2:#16a34a;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0b1220;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 8%;
+  background:rgba(15,23,42,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid #1f2937;
+  z-index:1000;
+}
+
+.logo{
+  display:flex;
+  flex-direction:column;
+  line-height:1.1;
+}
+
+.logo-name{
+  font-weight:800;
+  color:var(--primary);
+  font-size:20px;
+  letter-spacing:1px;
+}
+
+.logo-sub{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+nav a{
+  margin:0 10px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  opacity:0.8;
+}
+
+nav a:hover{opacity:1;}
+
+.btn{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  padding:10px 16px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 10px 30px #22c55e33;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* HERO */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:80px 8%;
+  gap:40px;
+}
+
+.hero-text{
+  max-width:520px;
+}
+
+.hero h1{
+  font-size:44px;
+  margin:0;
+}
+
+.hero p{
+  color:var(--muted);
+  font-size:16px;
+  margin-top:12px;
+  line-height:1.5;
+}
+
+.badges{
+  display:flex;
+  gap:10px;
+  margin:20px 0;
+  flex-wrap:wrap;
+}
+
+.badge{
+  background:#111827;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  border:1px solid #1f2937;
+}
+
+.hero-card{
+  flex:1;
+  background:url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80") center/cover;
+  height:380px;
+  border-radius:20px;
+  box-shadow:0 20px 60px #00000080;
+}
+
+/* SECTIONS */
+section{
+  padding:70px 8%;
+}
+
+h2{
+  text-align:center;
+  font-size:28px;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #1f2937;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h3{
+  margin-top:0;
+  color:var(--primary);
+}
+
+/* INFO BAR */
+.strip{
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  background:#111827;
+  padding:20px;
+  border-radius:16px;
+  margin-top:30px;
+  border:1px solid #1f2937;
+  gap:10px;
+}
+
+/* ABOUT */
+.about{
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* FAQ */
+.faq{
+  background:var(--card);
+  margin:10px auto;
+  max-width:700px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #1f2937;
+}
+
+.faq button{
+  width:100%;
+  padding:15px;
+  background:none;
+  border:none;
+  color:white;
+  text-align:left;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.faq-content{
+  display:none;
+  padding:15px;
+  color:var(--muted);
+}
+
+/* FORM */
+form{
+  max-width:600px;
+  margin:auto;
+  background:var(--card);
+  padding:20px;
+  border-radius:16px;
+  border:1px solid #1f2937;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:10px;
+  border:1px solid #1f2937;
+  background:#0b1220;
+  color:white;
+}
+
+textarea{height:120px;}
+
+/* FLOAT BUTTON */
+.floating{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#22c55e;
+  padding:14px 16px;
+  border-radius:50px;
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  box-shadow:0 10px 30px #22c55e55;
+  z-index:9999;
+}
+
+/* MAP SECTION */
+.map-container{
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid #1f2937;
+  margin-top:30px;
+  position:relative;
+}
+
+.map-container iframe{
+  width:100%;
+  height:460px;
+  border:none;
+  display:block;
+}
+
+.map-overlay-info{
+  background:#111827;
+  border:1px solid #1f2937;
+  border-radius:12px;
+  padding:16px 20px;
+  margin-top:16px;
+}
+
+.map-overlay-info h3{
+  color:var(--primary);
+  margin:0 0 10px 0;
+  font-size:16px;
+}
+
+.city-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.city-tag{
+  background:#0b1220;
+  border:1px solid var(--primary);
+  color:var(--primary);
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:13px;
+}
+
+/* IMPRESSUM */
+#impressum{
+  background:#0d1628;
+  border-top:1px solid #1f2937;
+}
+
+.impressum-box{
+  max-width:700px;
+  margin:auto;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.impressum-box h2{
+  text-align:left;
+  color:var(--text);
+  margin-bottom:20px;
+}
+
+.impressum-box h3{
+  color:var(--text);
+  font-size:15px;
+  margin-top:20px;
+  margin-bottom:4px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid #1f2937;
+}
+
+footer a{
+  color:var(--primary);
+  text-decoration:none;
+}
+
+/* POPUP TOASTS */
+.toast-container{
+  position:fixed;
+  left:20px;
+  bottom:80px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:9998;
+}
+
+.toast{
+  background:#111827;
+  border:1px solid var(--primary);
+  border-left:4px solid var(--primary);
+  color:var(--text);
+  padding:12px 16px;
+  border-radius:10px;
+  font-size:13px;
+  max-width:260px;
+  box-shadow:0 8px 24px #00000055;
+  opacity:0;
+  transform:translateX(-30px);
+  transition:all 0.4s ease;
+  pointer-events:none;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translateX(0);
+  pointer-events:auto;
+}
+
+.toast strong{
+  color:var(--primary);
+  display:block;
+  margin-bottom:2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{flex-direction:column;padding:50px 5%;}
+  .hero h1{font-size:30px;}
+  .hero-card{width:100%;height:240px;}
+  nav{display:none;}
+  header{padding:12px 5%;}
+  section{padding:50px 5%;}
+  .toast{max-width:220px;font-size:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<header>
+  <div class="logo">
+    <span class="logo-name">Klarraum</span>
+    <span class="logo-sub">Entrümpelung</span>
+  </div>
+
+  <nav>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#ueber">Über uns</a>
+    <a href="#einsatzgebiet">Einsatzgebiet</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#impressum">Impressum</a>
+  </nav>
+
+  <a class="btn" href="tel:+4915632320047">Jetzt anrufen</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Entrümpelung & Haushaltsauflösung</h1>
+    <p>Schnell, sauber und zum fairen Festpreis. Wir schaffen Platz in Wohnungen, Häusern, Kellern und Gewerberäumen.</p>
+
+    <div class="badges">
+      <div class="badge">✔ Festpreis Garantie</div>
+      <div class="badge">✔ Schnell vor Ort</div>
+      <div class="badge">✔ Diskret & sauber</div>
+      <div class="badge">✔ 24/7 flexibel erreichbar</div>
+    </div>
+
+    <a class="btn" href="#kontakt">Kostenloses Angebot anfordern</a>
+  </div>
+
+  <div class="hero-card"></div>
+</section>
+
+<!-- INFO -->
+<section style="padding-top:0;">
+  <div class="strip">
+    <div>⏱ 24–48h Einsatzbereit</div>
+    <div>💰 Faire Festpreise</div>
+    <div>♻ Umweltgerechte Entsorgung</div>
+    <div>🔒 Diskret & zuverlässig</div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen">
+  <h2>Unsere Leistungen</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>🏠 Haushaltsauflösung</h3>
+      <p>Komplette Räumung von Wohnungen und Häusern – schnell, sauber und stressfrei.</p>
+    </div>
+    <div class="card">
+      <h3>📦 Keller & Dachboden</h3>
+      <p>Wir schaffen Platz in überfüllten Bereichen – zuverlässig und ohne versteckte Kosten.</p>
+    </div>
+    <div class="card">
+      <h3>🏢 Gewerbe & Büro</h3>
+      <p>Schnelle und professionelle Räumung von Geschäftsräumen jeder Größe.</p>
+    </div>
+    <div class="card">
+      <h3>🗑 Sperrmüll & Entsorgung</h3>
+      <p>Fachgerechte Entsorgung und Sortierung aller Materialien – umweltbewusst.</p>
+    </div>
+    <div class="card">
+      <h3>🔑 Nachlassräumung</h3>
+      <p>Diskreter und respektvoller Umgang bei sensiblen Situationen.</p>
+    </div>
+    <div class="card">
+      <h3>🚛 Transport & Abholung</h3>
+      <p>Wir holen alles ab – flexibel und pünktlich zu Ihrem Wunschtermin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section id="ueber">
+  <h2>Über uns</h2>
+  <p class="about">
+    Wir sind ein regionales Entrümpelungsunternehmen aus Norderstedt in Schleswig-Holstein.
+    Unser Team arbeitet zuverlässig, diskret und schnell. Egal ob kleine Wohnung oder große Haushaltsauflösung –
+    wir sorgen für eine stressfreie Abwicklung von Anfang bis Ende.
+    <br><br>
+    Unser Ziel ist es, unseren Kunden den gesamten Prozess so einfach wie möglich zu machen:
+    Sie melden sich, wir kümmern uns um alles andere – transparent, fair und ohne versteckte Kosten.
+  </p>
+</section>
+
+<!-- EINSATZGEBIET -->
+<section id="einsatzgebiet">
+  <h2>Unser Einsatzgebiet</h2>
+  <p style="text-align:center;color:var(--muted);margin-top:8px;">
+    Wir sind in Hamburg und der gesamten Umgebung für Sie da.
+  </p>
+
+  <div class="map-container">
+    <!-- Google Maps eingebettet mit Einsatzgebiet-Zentrum Norderstedt -->
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d92500!2d9.998!3d53.72!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <div class="map-overlay-info">
+    <h3>📍 Unsere Einsatzgebiete</h3>
+    <div class="city-tags">
+      <span class="city-tag">🏙 Hamburg</span>
+      <span class="city-tag">🏘 Norderstedt</span>
+      <span class="city-tag">🌳 Pinneberg</span>
+      <span class="city-tag">🌿 Quickborn</span>
+      <span class="city-tag">🏡 Henstedt-Ulzburg</span>
+      <span class="city-tag">🌾 Kaltenkirchen</span>
+      <span class="city-tag">🚢 Harburg</span>
+      <span class="city-tag">🏙 Wandsbek</span>
+      <span class="city-tag">🌆 Langenhorn</span>
+    </div>
+    <p style="margin:12px 0 0 0;font-size:13px;color:var(--muted);">
+      Nicht dabei? Kein Problem – <a href="tel:+4915632320047" style="color:var(--primary);">rufen Sie uns an</a> und wir prüfen Ihren Standort!
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2>Häufige Fragen</h2>
+
+  <div class="faq">
+    <button onclick="toggle(this)">Wie schnell seid ihr vor Ort?</button>
+    <div class="faq-content">In der Regel innerhalb von 24–48 Stunden, oft auch schneller.</div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggle(this)">Was kostet eine Entrümpelung?</button>
+    <div class="faq-content">Immer individuell. Sie erhalten einen festen Preis nach Besichtigung – ohne versteckte Kosten.</div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggle(this)">Arbeitet ihr auch am Wochenende?</button>
+    <div class="faq-content">Ja, wir sind flexibel und auch am Wochenende im Einsatz.</div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggle(this)">Muss ich etwas vorbereiten?</button>
+    <div class="faq-content">Nein. Sie müssen nichts vorbereiten – wir übernehmen alles komplett für Sie.</div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggle(this)">Was passiert mit dem Sperrmüll?</button>
+    <div class="faq-content">Alles wird fachgerecht sortiert, recycelt oder entsorgt – umweltgerecht und nachhaltig.</div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <h2>Kontakt</h2>
+
+  <form action="https://formsubmit.co/klarraum.ent@gmail.com" method="POST">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="email" name="email" placeholder="E-Mail" required>
+    <input type="tel" name="telefon" placeholder="Telefon (optional)">
+    <textarea name="nachricht" placeholder="Ihre Nachricht / Was soll entrümpelt werden?"></textarea>
+
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="Neue Anfrage Klarraum Entrümpelung">
+
+    <button class="btn" type="submit" style="width:100%;margin-top:8px;padding:14px;">Anfrage senden</button>
+  </form>
+
+  <div style="text-align:center;margin-top:24px;color:var(--muted);font-size:14px;">
+    📞 <a href="tel:+4915632320047" style="color:var(--primary);">+49 156 32320047</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    ✉ <a href="mailto:klarraum.ent@gmail.com" style="color:var(--primary);">klarraum.ent@gmail.com</a>
+  </div>
+</section>
+
+<!-- IMPRESSUM -->
+<section id="impressum">
+  <div class="impressum-box">
+    <h2>Impressum</h2>
+
+    <h3>Angaben gemäß § 5 TMG</h3>
+    <p>
+      <strong>Klarraum Entrümpelung</strong><br>
+      Mohammed Nabo<br>
+      Bahnhofstraße 2<br>
+      22844 Norderstedt
+    </p>
+
+    <h3>Kontakt</h3>
+    <p>
+      Telefon: <a href="tel:+4915632320047" style="color:var(--primary);">+49 156 32320047</a><br>
+      E-Mail: <a href="mailto:klarraum.ent@gmail.com" style="color:var(--primary);">klarraum.ent@gmail.com</a>
+    </p>
+
+    <h3>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h3>
+    <p>
+      Mohammed Nabo<br>
+      Bahnhofstraße 2<br>
+      22844 Norderstedt
+    </p>
+
+    <h3>Haftungsausschluss</h3>
+    <p>
+      Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
+      Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß
+      § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.
+    </p>
+
+    <h3>Datenschutz</h3>
+    <p>
+      Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich.
+      Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen)
+      erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne
+      Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Klarraum Entrümpelung · Mohammed Nabo · Bahnhofstraße 2, 22844 Norderstedt &nbsp;|&nbsp;
+  <a href="#impressum">Impressum</a></p>
+</footer>
+
+<a class="floating" href="https://wa.me/4915632320047">💬 WhatsApp</a>
+
+<script>
+// FAQ Toggle
+function toggle(el){
+  let box = el.nextElementSibling;
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+// POP-UP TOASTS
+const toasts = [
+  { title: "🔥 Jetzt buchen!", text: "Erhalten Sie heute noch ein kostenloses Angebot!" },
+  { title: "📍 Hamburg & Umgebung", text: "Wir sind in Norderstedt, Pinneberg & Hamburg tätig." },
+  { title: "⏱ Schnell vor Ort", text: "Oft schon innerhalb von 24 Stunden bei Ihnen!" },
+  { title: "💰 Faire Festpreise", text: "Keine versteckten Kosten – Preis ist Preis!" },
+  { title: "✅ Kostenlose Besichtigung", text: "Vereinbaren Sie jetzt Ihren Vor-Ort-Termin." },
+  { title: "♻ Umweltbewusst", text: "Fachgerechte Entsorgung & Recycling aller Materialien." },
+  { title: "📞 Jetzt anrufen!", text: "+49 156 32320047 – Wir sind für Sie da!" },
+];
+
+let toastIndex = 0;
+const container = document.getElementById("toastContainer");
+
+function showNextToast(){
+  const data = toasts[toastIndex % toasts.length];
+  toastIndex++;
+
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<strong>${data.title}</strong>${data.text}`;
+  container.appendChild(t);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { t.classList.add("show"); });
+  });
+
+  // Remove after 4 seconds
+  setTimeout(() => {
+    t.classList.remove("show");
+    setTimeout(() => t.remove(), 400);
+  }, 4000);
+
+  // Max 2 toasts at once
+  if(container.children.length > 2){
+    const first = container.firstChild;
+    first.classList.remove("show");
+    setTimeout(() => first.remove(), 400);
+  }
+}
+
+// First toast after 3 seconds, then every 8 seconds
+setTimeout(() => {
+  showNextToast();
+  setInterval(showNextToast, 8000);
+}, 3000);
+</script>
+
+</body>
+</html>
